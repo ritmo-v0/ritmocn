@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/shadcn.css";
+@import "fumadocs-ui/css/preset.css";
+@import "./dialkit.css";
+@custom-variant dark (&:is(.dark *));
+
+
+
+/* --------------------------------- THEMES --------------------------------- */
+@theme {
+	--breakpoint-xs: 32rem;
+}
+
+@theme inline {
+	--font-sans: var(--font-allo), sans-serif;
+	--font-mono: var(--font-jetbrains-mono), monospace;
+
+	--radius-xs: calc(var(--radius) * 0.4);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+	--radius: 0.625rem;
+
+	--background: oklch(0.98 0.003 243);
+	--foreground: oklch(0.27 0.011 243);
+	--card: oklch(0.992 0.002 243);
+	--card-foreground: oklch(0.27 0.011 243);
+	--popover: oklch(0.992 0.002 243);
+	--popover-foreground: oklch(0.27 0.011 243);
+	--primary: oklch(0.56 0.185 35.4);
+	--primary-foreground: oklch(0.985 0.003 243);
+	--secondary: oklch(0.955 0.004 243);
+	--secondary-foreground: oklch(0.333 0.012 243);
+	--muted: oklch(0.955 0.004 243);
+	--muted-foreground: oklch(0.499 0.007 265);
+	--accent: oklch(0.94 0.005 243);
+	--accent-foreground: oklch(0.27 0.011 243);
+	--destructive: oklch(0.52 0.2 18);
+	--border: oklch(0.87 0.007 243);
+	--input: oklch(0.87 0.007 243);
+	--ring: oklch(0.595 0.194 35.4);
+	--sidebar: oklch(0.96 0.004 243);
+	--sidebar-foreground: oklch(0.27 0.011 243);
+	--sidebar-primary: oklch(0.56 0.185 35.4);
+	--sidebar-primary-foreground: oklch(0.985 0.003 243);
+	--sidebar-accent: oklch(0.91 0.007 243);
+	--sidebar-accent-foreground: oklch(0.27 0.011 243);
+	--sidebar-border: oklch(0.87 0.007 243);
+	--sidebar-ring: oklch(0.595 0.194 35.4);
+}
+
+.dark {
+	--background: oklch(0.21 0.009 62);
+	--foreground: oklch(0.93 0.02 71);
+	--card: oklch(0.25 0.011 62);
+	--card-foreground: oklch(0.93 0.02 71);
+	--popover: oklch(0.25 0.011 62);
+	--popover-foreground: oklch(0.93 0.02 71);
+	--primary: oklch(0.68 0.165 37);
+	--primary-foreground: oklch(0.21 0.013 62);
+	--secondary: oklch(0.29 0.013 62);
+	--secondary-foreground: oklch(0.93 0.02 71);
+	--muted: oklch(0.29 0.013 62);
+	--muted-foreground: oklch(0.74 0.02 71);
+	--accent: oklch(0.358 0.003 49);
+	--accent-foreground: oklch(0.93 0.02 71);
+	--destructive: oklch(0.7 0.18 15);
+	--border: oklch(0.87 0.043 71 / 12%);
+	--input: oklch(0.87 0.043 71 / 18%);
+	--ring: oklch(0.68 0.165 37);
+	--sidebar: oklch(0.235 0.01 62);
+	--sidebar-foreground: oklch(0.93 0.02 71);
+	--sidebar-primary: oklch(0.68 0.165 37);
+	--sidebar-primary-foreground: oklch(0.21 0.013 62);
+	--sidebar-accent: oklch(0.358 0.003 49);
+	--sidebar-accent-foreground: oklch(0.93 0.02 71);
+	--sidebar-border: oklch(0.87 0.043 71 / 12%);
+	--sidebar-ring: oklch(0.68 0.165 37);
+}
+
+/* ---------------------------------- BASE ---------------------------------- */
+@layer base {
+	* {
+		@apply border-fd-border outline-fd-ring/50;
+	}
+
+	html {
+		@apply font-sans antialiased;
+		@apply scrollbar-gutter-stable has-data-[gutter=none]:scrollbar-gutter-auto;
+		@apply scrollbar-thumb-fd-muted-foreground scrollbar-track-transparent;
+		@apply motion-safe:scroll-smooth overscroll-y-none;
+		@apply selection:bg-fd-primary selection:text-fd-primary-foreground;
+		-webkit-tap-highlight-color: transparent;
+
+		text-autospace: normal;
+		text-spacing-trim: trim-start;
+		line-break: strict;
+		hanging-punctuation: allow-end;
+		font-synthesis-style: none;
+
+		& > body[data-scroll-locked] {
+			@apply mr-0!;
+			@apply [--removed-body-scroll-bar-size:0px]!;
+		}
+	}
+
+	body {
+		@apply relative min-w-xs;
+	}
+
+	button:not(:disabled),
+	input[type="file"]:not(:disabled),
+	input[type="file"]:not(:disabled)::file-selector-button,
+	[role="button"]:not(:disabled),
+	[role="option"]:not([data-disabled]),
+	[role="radio"]:not([data-disabled]),
+	[role*="menuitem"]:not([data-disabled]),
+	[data-slot*="slider"]:not([data-disabled]),
+	[data-slot*="switch"]:not([data-disabled]) {
+		@apply cursor-pointer;
+	}
+
+	@supports (corner-shape: squircle) {
+		:root {
+			--squircle-k: 1.6;
+			--squircle-radius: calc(
+				var(--radius)
+				* (1 - pow(0.5, 1 / 2))
+				/ (1 - pow(0.5, 1 / pow(2, var(--squircle-k))))
+			);
+		}
+
+		[class*="rounded-"]:not([class*="rounded-full"]),
+		[class*="after:rounded-"]:not([class*="after:rounded-full"])::after,
+		[class*="before:rounded-"]:not([class*="before:rounded-full"])::before {
+			--radius: var(--squircle-radius);
+			corner-shape: superellipse(var(--squircle-k));
+		}
+	}
+}

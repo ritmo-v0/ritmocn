@@ -1,0 +1,162 @@
+---
+title: JSON-LD
+description: Renders a JSON-LD script tag from schema-dts typed data.
+publishedAt: 2026-06-26
+---
+
+```tsx tab="Code"
+<JsonLd<Person>
+  data={{
+    "@type": "Person",
+    name: "Ada Lovelace",
+    url: "https://example.com",
+  }}
+/>
+```
+
+```html tab="Output"
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ada Lovelace",
+    "url": "https://example.com"
+  }
+</script>
+```
+
+The output is formatted here for readability. The component writes it on one line and escapes `<`, `>` and `/`.
+
+## Installation
+
+```npm
+npx shadcn@latest add @ritmo-v0/json-ld
+```
+
+### Manual
+
+Install the dependencies:
+
+```npm
+npm install serialize-javascript
+npm install -D schema-dts @types/serialize-javascript
+```
+
+Then copy the source into your project:
+
+<include cwd lang="tsx" meta="title=&#x22;components/json-ld.tsx&#x22;">src/components/json-ld.tsx</include>
+
+## Usage
+
+```tsx
+import { JsonLd } from "@/components/json-ld";
+import type { WebSite } from "schema-dts";
+```
+
+```tsx
+const WEBSITE_JSON_LD: WebSite = {
+  "@type": "WebSite",
+  name: "Example",
+  url: "https://example.com",
+};
+
+export default function Page() {
+  return <JsonLd data={WEBSITE_JSON_LD} />;
+}
+```
+
+Leave out `@context`. The component adds it for you.
+
+## Examples
+
+### Multiple entities
+
+Pass an array to put several entities in one script tag. They are wrapped in a single `@graph`.
+
+```tsx tab="Code"
+import type { Person, WebSite } from "schema-dts";
+
+<JsonLd<Person | WebSite>
+  data={[
+    { "@type": "Person", name: "Ada Lovelace" },
+    { "@type": "WebSite", name: "Example" },
+  ]}
+/>
+```
+
+```json tab="Output"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Person", "name": "Ada Lovelace" },
+    { "@type": "WebSite", "name": "Example" }
+  ]
+}
+```
+
+### Linking entities
+
+Give an entity an `@id`, then refer to it from others instead of repeating its data.
+
+```tsx
+import type { Person, WebSite } from "schema-dts";
+
+const PERSON_ID = "https://example.com/#person";
+
+const PERSON_JSON_LD: Person = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: "Ada Lovelace",
+};
+
+const WEBSITE_JSON_LD: WebSite = {
+  "@type": "WebSite",
+  name: "Example",
+  author: { "@id": PERSON_ID },
+};
+
+<JsonLd data={[PERSON_JSON_LD, WEBSITE_JSON_LD]} />
+```
+
+### Dynamic data
+
+Build the object from your page data. Properties set to `undefined` are left out of the output.
+
+```tsx
+import type { Article } from "schema-dts";
+
+export default async function Page({ params }: PageProps<"/posts/[id]">) {
+  const { id } = await params;
+  const post = await getPost(id);
+
+  const jsonLd: Article = {
+    "@type": "Article",
+    headline: post.title,
+    datePublished: post.publishedAt.toISOString(),
+    dateModified: post.updatedAt?.toISOString(),
+  };
+
+  return (
+    <article>
+      <JsonLd data={jsonLd} />
+      ...
+    </article>
+  );
+}
+```
+
+## Security
+
+Data is serialized with [`serialize-javascript`](https://github.com/yahoo/serialize-javascript), which escapes HTML characters. A value containing `</script>` cannot close the tag early, unlike with a plain `JSON.stringify`.
+
+The component does not check URLs or other values, so validate user-provided data as you normally would.
+
+## API Reference
+
+### JsonLd
+
+| Prop   | Type       | Default | Description                                                            |
+| ------ | ---------- | ------- | ---------------------------------------------------------------------- |
+| `data` | `T \| T[]` | -       | Required. One entity, or an array of entities to output as a `@graph`. |
+
+`T` extends `Thing` from [`schema-dts`](https://github.com/google/schema-dts). It is inferred from `data`, or you can set it yourself, as in `<JsonLd<Person> />`.

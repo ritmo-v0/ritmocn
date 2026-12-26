@@ -1,0 +1,58 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry.json",
+	"name": "ritmo-v0",
+	"homepage": "https://cn.ritmo.dev",
+	"items": [
+		{
+			"name": "container",
+			"type": "registry:ui",
+			"title": "Container",
+			"description": "Centers content and caps it at a maximum width.",
+			"dependencies": [
+				"@base-ui/react",
+				"cn"
+			],
+			"files": [
+				{
+					"path": "src/components/ui/container.tsx",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "json-ld",
+			"type": "registry:component",
+			"title": "JSON-LD",
+			"description": "Renders a JSON-LD script tag from schema-dts typed data.",
+			"dependencies": [
+				"serialize-javascript"
+			],
+			"devDependencies": [
+				"schema-dts",
+				"@types/serialize-javascript"
+			],
+			"files": [
+				{
+					"path": "src/components/json-ld.tsx",
+					"type": "registry:component"
+				}
+			]
+		},
+		{
+			"name": "twemoji",
+			"type": "registry:component",
+			"title": "Twemoji",
+			"description": "Renders emoji as Twemoji SVGs, parsed from string children.",
+			"dependencies": [
+				"@twemoji/parser",
+				"cn"
+			],
+			"files": [
+				{
+					"path": "src/components/twemoji.tsx",
+					"type": "registry:component"
+				}
+			]
+		}
+	]
+}

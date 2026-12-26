@@ -1,0 +1,31 @@
+.dialkit-root:not(#\#) {
+	--dial-glass-bg: var(--color-fd-card);
+	--dial-dropdown-bg: var(--color-fd-popover);
+
+	--dial-surface: var(--color-fd-muted);
+	--dial-surface-subtle: var(--color-fd-muted);
+	--dial-surface-hover: var(--color-fd-accent);
+	--dial-surface-active: color-mix(in oklab, var(--color-fd-primary) 20%, transparent);
+
+	--dial-text-root: var(--color-fd-foreground);
+	--dial-text-section: var(--color-fd-muted-foreground);
+	--dial-text-label: var(--color-fd-muted-foreground);
+	--dial-text-focus: var(--color-fd-foreground);
+	--dial-text-primary: var(--color-fd-foreground);
+	--dial-text-secondary: var(--color-fd-muted-foreground);
+	--dial-text-tertiary: var(--color-fd-muted-foreground);
+	--dial-icon: var(--color-fd-muted-foreground);
+
+	--dial-border: var(--color-fd-border);
+	--dial-border-hover: var(--color-fd-border);
+	--dial-focus-ring: var(--color-fd-ring);
+
+	font-family: inherit;
+
+	& *,
+	& *::before,
+	& *::after {
+		font-family: inherit;
+		font-variant-numeric: inherit;
+	}
+}

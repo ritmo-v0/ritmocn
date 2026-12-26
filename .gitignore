@@ -1,0 +1,21 @@
+# Dependencies
+/node_modules/
+
+# Misc
+.DS_Store
+*.pem
+
+# Next.js
+/.next/
+
+# Env Files
+.env*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+
+
+# Fumadocs
+/.source/

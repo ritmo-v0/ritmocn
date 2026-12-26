@@ -1,0 +1,153 @@
+---
+title: Twemoji 👋
+description: Renders emoji as Twemoji SVGs, parsed from string children.
+publishedAt: 2026-06-26
+---
+
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { Twemoji } from "@/components/twemoji";
+
+<Tabs items={["Preview", "Code"]}>
+  <Tab>
+    <div className="not-prose py-8 text-center text-2xl">
+      <Twemoji>
+        {"Ship it 🚀 and celebrate 🎉"}
+      </Twemoji>
+    </div>
+  </Tab>
+
+  <Tab>
+    ```tsx
+    <Twemoji>Ship it 🚀 and celebrate 🎉</Twemoji>
+    ```
+  </Tab>
+</Tabs>
+
+## Installation
+
+```npm
+npx shadcn@latest add @ritmo-v0/twemoji
+```
+
+### Manual
+
+Install the dependencies:
+
+```npm
+npm install @twemoji/parser cn
+```
+
+Then copy the source into your project:
+
+<include cwd lang="tsx" meta="title=&#x22;components/twemoji.tsx&#x22;">src/components/twemoji.tsx</include>
+
+### Content Security Policy
+
+Images load from jsDelivr by default. If your site sends a CSP header, allow the source in `img-src`:
+
+```txt
+img-src 'self' https://cdn.jsdelivr.net/gh/jdecked/;
+```
+
+## Usage
+
+```tsx
+import { Twemoji } from "@/components/twemoji";
+```
+
+```tsx
+<p>
+  <Twemoji>Hello 👋</Twemoji>
+</p>
+```
+
+Twemoji adds no wrapper element. Text stays as text, and each emoji becomes an inline `<img>` with the original emoji as its `alt`.
+
+<Callout type="warn" title="Nested elements are not parsed">
+  Only strings passed directly as children are converted. In `<Twemoji><b>Hi 👋</b></Twemoji>`, the emoji is left as is. Put Twemoji inside the element instead: `<b><Twemoji>Hi 👋</Twemoji></b>`.
+</Callout>
+
+## Examples
+
+### Styling
+
+`className` applies to every emoji image. By default, emoji scale with the surrounding font size and are vertically centered on its capital letters.
+
+<Callout title="Aligning with CJK text">
+  CJK characters sit slightly higher than capital letters. If emoji look too low, especially in large headings, add `align-[calc(0.38em-var(--emoji-size)/2)]`. Adjust `0.38em` to suit your font.
+</Callout>
+
+#### Size
+
+Set `--emoji-size` to resize the emoji. The vertical alignment is calculated from it, so the emoji stays centered. Use `em` to keep it relative to the text.
+
+<Tabs items={["Preview", "Code"]}>
+  <Tab>
+    <div className="not-prose py-8 text-center text-2xl">
+      <Twemoji className="[--emoji-size:2em]">
+        {"Bigger 🐳"}
+      </Twemoji>
+    </div>
+  </Tab>
+
+  <Tab>
+    ```tsx
+    <Twemoji className="[--emoji-size:2em]">Bigger 🐳</Twemoji>
+    ```
+  </Tab>
+</Tabs>
+
+<Callout type="warn" title="Avoid size utilities">
+  Classes such as `size-8` change the image but not `--emoji-size`, so the emoji is no longer centered. Use `[--emoji-size:2rem]` instead.
+</Callout>
+
+#### Spacing
+
+Emoji have no margin by default. Add one with `className` if they sit too close to the text.
+
+<Tabs items={["Preview", "Code"]}>
+  <Tab>
+    <div className="not-prose py-8 text-center text-2xl">
+      <Twemoji className="mx-[0.2em]">
+        {"Ship🚀it"}
+      </Twemoji>
+    </div>
+  </Tab>
+
+  <Tab>
+    ```tsx
+    <Twemoji className="mx-[0.2em]">Ship🚀it</Twemoji>
+    ```
+  </Tab>
+</Tabs>
+
+### PNG images
+
+Set `assetType` to load 72x72 PNGs instead of SVGs.
+
+```tsx
+<Twemoji assetType="png">Hello 👋</Twemoji>
+```
+
+### Custom image source
+
+The default URLs point to the `latest` Twemoji release. Use `buildUrl` to pin a version or serve the files yourself.
+
+```tsx
+<Twemoji buildUrl={(codepoints, assetType) => `/twemoji/${codepoints}.${assetType}`}>
+  Hello 👋
+</Twemoji>
+```
+
+`codepoints` is the emoji's hyphen-separated code, such as `1f44b` for 👋. Functions cannot be passed from Server to Client Components, so if you add `"use client"` to Twemoji, define `buildUrl` in a Client Component too.
+
+## API Reference
+
+### Twemoji
+
+| Prop        | Type                                                   | Default       | Description                                          |
+| ----------- | ------------------------------------------------------ | ------------- | ---------------------------------------------------- |
+| `children`  | `ReactNode`                                            | -             | Content to parse. Only direct strings are converted. |
+| `className` | `string`                                               | -             | Classes merged with the defaults on each image.      |
+| `assetType` | `"svg" \| "png"`                                       | `"svg"`       | Image format to load.                                |
+| `buildUrl`  | `(codepoints: string, assetType: AssetType) => string` | jsDelivr URLs | Returns the image URL for an emoji.                  |

@@ -1,0 +1,18 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "container",
+	"title": "Container",
+	"description": "Centers content and caps it at a maximum width.",
+	"dependencies": [
+		"@base-ui/react",
+		"cn"
+	],
+	"files": [
+		{
+			"path": "src/components/ui/container.tsx",
+			"content": "import { useRender } from \"@base-ui/react/use-render\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { cn } from \"cn\";\n\n\n\nexport function Container({\n\tclassName,\n\twidth = 1400,\n\trender,\n\t...props\n}: useRender.ComponentProps<\"div\"> & { width?: number }) {\n\treturn useRender({\n\t\tdefaultTagName: \"div\",\n\t\trender,\n\t\tprops: mergeProps<\"div\">(\n\t\t\t{\n\t\t\t\tstyle: { \"--max-width\": `${width}px` } as React.CSSProperties,\n\t\t\t\tclassName: cn(\n\t\t\t\t\t\"@container mx-auto w-full max-inline-[calc(var(--max-width)+var(--container-px)*2)]\",\n\t\t\t\t\t\"[--container-px:--spacing(4)] px-(--container-px)\",\n\t\t\t\t\tclassName,\n\t\t\t\t),\n\t\t\t},\n\t\t\tprops\n\t\t),\n\t});\n}",
+			"type": "registry:ui"
+		}
+	],
+	"type": "registry:ui"
+}

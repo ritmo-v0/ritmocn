@@ -1,0 +1,33 @@
+---
+title: Introduction
+description: An opinionated collection of components and patterns built by Ritmo.
+publishedAt: 2026-12-25
+---
+
+## Installation
+
+The install commands on this site use the `@ritmo-v0` namespace, so add the registry to your `components.json` first:
+
+```npm
+npx shadcn@latest registry add @ritmo-v0=https://cn.ritmo.dev/r/{name}.json
+```
+
+Or add it manually:
+
+```json title="components.json"
+{
+  "registries": {
+    "@ritmo-v0": "https://cn.ritmo.dev/r/{name}.json"
+  }
+}
+```
+
+Then install any component by name:
+
+```npm
+npx shadcn@latest add @ritmo-v0/container
+```
+
+## Colors
+
+The colors of this site are based on the "Orange" variation of [Chromabars](https://deskculture.gumroad.com/l/chromabars), a wallpaper set by Denis from Deskculture.

@@ -1,0 +1,127 @@
+---
+title: Container
+description: Centers content and caps it at a maximum width.
+publishedAt: 2026-12-25
+---
+
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import { ContainerDemo } from "@/components/demos";
+
+<Tabs items={["Preview", "Code"]}>
+  <Tab>
+    <ContainerDemo />
+  </Tab>
+
+  <Tab>
+    ```tsx
+    <Container width={320} className="bg-primary/15">
+      <div className="bg-background py-8 text-center text-sm">
+        Content, up to 320px
+      </div>
+    </Container>
+    ```
+  </Tab>
+</Tabs>
+
+## Installation
+
+```npm
+npx shadcn@latest add @ritmo-v0/container
+```
+
+### Manual
+
+Install the dependencies:
+
+```npm
+npm install @base-ui/react cn
+```
+
+Then copy the source into your project:
+
+<include cwd lang="tsx" meta="title=&#x22;components/ui/container.tsx&#x22;">src/components/ui/container.tsx</include>
+
+<Callout title="Requires Tailwind CSS v4.2 or later">
+  Container uses the `max-inline-*` utilities, which were added in v4.2.
+</Callout>
+
+## Usage
+
+```tsx
+import { Container } from "@/components/ui/container";
+```
+
+```tsx
+<Container>
+  <h1>Hello</h1>
+</Container>
+```
+
+## Examples
+
+### Width
+
+`width` is the maximum width of the content in pixels. Horizontal padding is added on top of it, so `width={720}` gives you 720px of usable space on a wide screen.
+
+```tsx
+<Container width={720}>
+  <article>...</article>
+</Container>
+```
+
+### Custom element
+
+Container renders a `<div>`. Pass an element to `render` to use a more fitting tag.
+
+```tsx
+<Container render={<main />}>
+  ...
+</Container>
+```
+
+### Padding
+
+Set `--container-px` to change the horizontal padding. The maximum width reads the same variable, so the content width stays correct.
+
+```tsx
+<Container className="[--container-px:--spacing(4)] sm:[--container-px:--spacing(8)]">
+  ...
+</Container>
+```
+
+Avoid `px-*` here. It changes the padding but not the maximum width, so the content no longer matches `width`.
+
+### Container queries
+
+Container sets `@container`, so its descendants can respond to its width instead of the viewport's.
+
+```tsx
+<Container>
+  <div className="grid gap-4 @2xl:grid-cols-2">
+    ...
+  </div>
+</Container>
+```
+
+Container query variants have no effect on the Container itself, because an element cannot query its own size. Put them on a child.
+
+## API Reference
+
+### Container
+
+Accepts every `<div>` prop, plus the following:
+
+| Prop        | Type                                               | Default   | Description                                             |
+| ----------- | -------------------------------------------------- | --------- | ------------------------------------------------------- |
+| `width`     | `number`                                           | `1400`    | Maximum content width in pixels, excluding the padding. |
+| `render`    | `ReactElement \| ((props, state) => ReactElement)` | `<div />` | Element or function that replaces the default tag.      |
+| `className` | `string`                                           | -         | Classes merged with the defaults. Yours win conflicts.  |
+
+### CSS variables
+
+| Variable         | Default         | Description                                        |
+| ---------------- | --------------- | -------------------------------------------------- |
+| `--container-px` | `--spacing(4)`  | Horizontal padding on each side.                   |
+| `--max-width`    | `width` in `px` | Set from `width`. Change the prop instead of this. |
+
+See Base UI's [`useRender`](https://base-ui.com/react/utils/use-render) for more on `render`.
